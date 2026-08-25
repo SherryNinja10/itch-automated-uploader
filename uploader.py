@@ -231,6 +231,8 @@ with sync_playwright() as p:
         page.get_by_role("radio", name="Community Build a community").check()
         
         page.get_by_role("button", name="Save & view page").click()
+        
+        page.wait_for_url(lambda url: "/game/new" not in url, timeout=30000)
 
         page.wait_for_load_state("networkidle")
         final_url = page.url
@@ -239,13 +241,11 @@ with sync_playwright() as p:
 
         username = parsed_url.netloc.split(".")[0]
 
-        game_slug = final_url.rstrip("/").split("/")[-1]
+        game_slug = re.sub(r'[^a-z0-9]+', '-', build["itch_title"].lower()).strip('-')
 
         print("final_url: ", final_url)
         print("parsed_url: ", parsed_url)
         print("game_slug: ", game_slug)
-
-        time.sleep(5)
 
         # -------------------------------------------------------------------
 
