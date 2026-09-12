@@ -6,6 +6,9 @@ from pathlib import Path
 import time
 from playwright.sync_api import sync_playwright
 
+
+# This is a comment I just added to test out NeoVim git plugin
+
 # Project's won't have a export_presets.cfg file until someone clicks on the add export preset button in the export pop up.
 # So here is the template that will be pasted into a project that doesn't have it so the godot CLI can work properly.
 EXPORT_CONFIG_TEMPLATE = """[preset.0]
